@@ -15,12 +15,15 @@ import {
   BookOpen,
   ChevronDown,
   ExternalLink,
+  HelpCircle,
 } from "lucide-react";
 import CodeBlock from "@/components/CodeBlock";
 import StepCard from "@/components/StepCard";
 import DiagnosticOutput from "@/components/DiagnosticOutput";
 import ConfigTable from "@/components/ConfigTable";
 import TroubleshootingTable from "@/components/TroubleshootingTable";
+import QuickFix from "@/components/QuickFix";
+import FaqAccordion from "@/components/FaqAccordion";
 
 const HERO_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/113311765/acAM7Mq94UVANPFSPXSqxr/hero-terminal-cwTjo8XKbLce8iFjihbQn9.webp";
 const ARCH_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/113311765/acAM7Mq94UVANPFSPXSqxr/architecture-bg-38xGytzY5rnXaok9iAT6cB.webp";
@@ -38,7 +41,10 @@ export default function Home() {
               openclaw-skill-setup
             </span>
           </div>
-          <div className="hidden md:flex items-center gap-6 text-sm text-muted-foreground">
+          <div className="hidden md:flex items-center gap-5 text-sm text-muted-foreground">
+            <a href="#quickfix" className="hover:text-terminal-green transition-colors">
+              Quick Fix
+            </a>
             <a href="#problem" className="hover:text-terminal-green transition-colors">
               Problem
             </a>
@@ -53,6 +59,9 @@ export default function Home() {
             </a>
             <a href="#troubleshoot" className="hover:text-terminal-green transition-colors">
               Troubleshoot
+            </a>
+            <a href="#faq" className="hover:text-terminal-green transition-colors">
+              FAQ
             </a>
           </div>
           <a
@@ -98,11 +107,17 @@ export default function Home() {
             </p>
             <div className="flex flex-wrap gap-3">
               <a
-                href="#setup"
+                href="#quickfix"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-terminal-green text-background font-mono font-semibold text-sm hover:brightness-110 transition-all"
               >
-                Get Started
+                Quick Fix
                 <ChevronDown className="w-4 h-4" />
+              </a>
+              <a
+                href="#setup"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-terminal-surface-raised font-mono text-sm text-foreground transition-all"
+              >
+                Full Guide
               </a>
               <a
                 href="https://github.com/joe5955/openclaw-skill-setup"
@@ -111,7 +126,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border bg-card hover:bg-terminal-surface-raised font-mono text-sm text-foreground transition-all"
               >
                 <Github className="w-4 h-4" />
-                View on GitHub
+                GitHub
               </a>
             </div>
           </motion.div>
@@ -119,6 +134,9 @@ export default function Home() {
       </header>
 
       <main>
+        {/* ── Quick Fix One-Liner ── */}
+        <QuickFix />
+
         {/* ── The Problem ── */}
         <section id="problem" className="py-16 md:py-24">
           <div className="container">
@@ -431,6 +449,31 @@ journalctl --user -u openclaw-gateway.service -n 50 --no-pager \\
                 a one-line config change.
               </p>
               <TroubleshootingTable />
+            </motion.div>
+          </div>
+        </section>
+
+        {/* ── FAQ ── */}
+        <section id="faq" className="py-16 md:py-24">
+          <div className="container">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+            >
+              <div className="flex items-center gap-3 mb-3">
+                <HelpCircle className="w-5 h-5 text-terminal-green" />
+                <h2 className="font-mono font-bold text-2xl md:text-3xl text-foreground">
+                  FAQ
+                </h2>
+              </div>
+              <p className="text-muted-foreground mb-8 max-w-2xl">
+                Common questions about OpenClaw skill setup, compatibility, and security.
+              </p>
+              <div className="max-w-3xl">
+                <FaqAccordion />
+              </div>
             </motion.div>
           </div>
         </section>
